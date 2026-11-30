@@ -6,6 +6,7 @@
     </section>
     <section>
         @auth
+            <x-sidebar.nav.user />
             <x-sidebar.nav.admin />
         @endauth
     </section>
