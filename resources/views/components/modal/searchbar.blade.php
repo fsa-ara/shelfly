@@ -64,12 +64,12 @@
                 'text-slate-300',
                 'focus:text-sky-500',
                 'hover:text-white',
-                'flex justify-between outline-none py-4 w-full',
+                'flex items-center justify-between outline-none py-4 w-full',
             ])>
-                <span>
+                <span @class(['pr-8'])>
                     <span @class(['highlight', 'text-sky-500'])></span>
                 </span>
-                <div>
+                <div @class(['aspect-square h-6'])>
                     <x-icon viewBox="0 0 24 24"
                             component="icon.arrow-forward" />
                 </div>
