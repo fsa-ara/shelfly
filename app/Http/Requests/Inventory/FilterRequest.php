@@ -35,6 +35,18 @@ class FilterRequest extends FormRequest
             'categories.*' => [
                 'exists:categories,id',
             ],
+            'expiration_date' => [
+                'array',
+            ],
+            'expiration_date.*' => [
+                'in:today,soon,expired',
+            ],
+            'storage_area' => [
+                'array',
+            ],
+            'storage_area.*' => [
+                'exists:inventories,storage_area',
+            ],
         ];
     }
 }

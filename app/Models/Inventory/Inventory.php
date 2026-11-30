@@ -16,6 +16,13 @@ class Inventory extends Model
     /** @use HasFactory<\Database\Factories\Inventory\ProductFactory> */
     use HasFactory;
 
+    protected function casts(): array
+    {
+        return [
+            'expiration_date' => 'date',
+        ];
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
