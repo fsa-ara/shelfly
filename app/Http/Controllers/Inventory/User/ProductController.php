@@ -43,6 +43,19 @@ class ProductController extends Controller
         ]);
     }
 
+    public function allDelete(): RedirectResponse
+    {
+        Inventory::query()
+            ->where('user_id', Auth::id())
+            ->delete();
+
+        return redirect()->route('user.products')->with([
+            'status' => [
+                'success' => 'inventory/user/product.status.success.products_deleted',
+            ],
+        ]);
+    }
+
     private function searchBy(string $option): JsonResponse
     {
         $products = Product::query()->whereHas('inventories', function ($query) {

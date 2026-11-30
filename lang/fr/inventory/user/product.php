@@ -61,5 +61,10 @@ return [
             ],
         ],
     ],
+    'status' => [
+        'success' => [
+            'products_deleted' => 'Les produits ont été supprimés !',
+        ],
+    ],
 
 ];
