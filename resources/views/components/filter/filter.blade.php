@@ -3,7 +3,7 @@
            'group/filter',
            'bg-transparent',
            'data-[expanded]:bg-slate-500/50',
-           'backdrop-blur-none fixed flex inset-0 justify-end invisible',
+           'backdrop-blur-none fixed flex inset-0 invisible justify-end overflow-hidden',
            'data-[expanded]:backdrop-blur-lg data-[expanded]:visible',
            'transition-[backdrop-filter,_background-color,_visibility] duration-250 ease-[cubic-bezier(0.5,_0,_0.25,_1)] delay-0',
        ])>
@@ -37,7 +37,7 @@
             {{ $slot }}
         </div>
         <div @class(['flex gap-4 mt-12'])>
-            <a href="{{ route('admin.products') }}"
+            <a href="{{ auth()->user()->role->admin ? route('admin.products') : route('user.products') }}"
                @class([
                    'border-slate-300 dark:border-slate-700',
                    'focus:outline-sky-500',
