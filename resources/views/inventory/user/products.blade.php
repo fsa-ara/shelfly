@@ -203,28 +203,30 @@
                 action="{{ route('user.products') }}"
                 method="get">
             <div @class(['flex flex-col'])>
-                @foreach (trans('inventory/user/product.filters.names') as $filter => $name)
-                    <fieldset>
-                        <legend @class([
-                            'bg-white dark:bg-black',
-                            'flex font-semibold h-12 items-center sticky top-0 w-full z-10',
-                        ])>{{ $name }}</legend>
-                        <div @class(['flex flex-col gap-4 p-4'])>
-                            @foreach ($inventoriesFilter as $key => $value)
-                                @if ($key === $filter)
-                                    @foreach ($value as $id => $name)
-                                        <x-form.input id="{{ $filter . '-' . $id }}-checkbox"
-                                                      name="{{ $filter }}[]"
-                                                      type="checkbox"
-                                                      value="{{ $id }}"
-                                                      :label="$name"
-                                                      :checked="in_array($id, request($key, []))" />
-                                    @endforeach
-                                @endif
-                            @endforeach
-                        </div>
-                    </fieldset>
-                @endforeach
+                @if ($inventories->isNotEmpty())
+                    @foreach (trans('inventory/user/product.filters.names') as $filter => $name)
+                        <fieldset>
+                            <legend @class([
+                                'bg-white dark:bg-black',
+                                'flex font-semibold h-12 items-center sticky top-0 w-full z-10',
+                            ])>{{ $name }}</legend>
+                            <div @class(['flex flex-col gap-4 p-4'])>
+                                @foreach ($inventoriesFilter as $key => $value)
+                                    @if ($key === $filter)
+                                        @foreach ($value as $id => $name)
+                                            <x-form.input id="{{ $filter . '-' . $id }}-checkbox"
+                                                          name="{{ $filter }}[]"
+                                                          type="checkbox"
+                                                          value="{{ $id }}"
+                                                          :label="$name"
+                                                          :checked="in_array($id, request($key, []))" />
+                                        @endforeach
+                                    @endif
+                                @endforeach
+                            </div>
+                        </fieldset>
+                    @endforeach
+                @endif
             </div>
         </x-form>
     </x-filter>
