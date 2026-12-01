@@ -8,7 +8,7 @@
     </div>
     <nav @class([
         'bg-slate-100/25 dark:bg-slate-900/25',
-        'backdrop-blur-lg flex h-12 mb-8 min-w-max -mx-4 px-8 py-2 sticky top-0',
+        'backdrop-blur-lg flex h-12 mb-8 min-w-max -mx-4 px-8 py-2 sticky top-0 z-10',
     ])>
         <ul @class(['flex gap-8'])>
             <li @class(['flex'])>
