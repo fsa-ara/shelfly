@@ -3,7 +3,7 @@
            'group/filter',
            'bg-transparent',
            'data-[expanded]:bg-slate-500/50',
-           'backdrop-blur-none fixed flex inset-0 invisible justify-end overflow-hidden',
+           'backdrop-blur-none fixed flex inset-0 invisible justify-end overflow-hidden z-20',
            'data-[expanded]:backdrop-blur-lg data-[expanded]:visible',
            'transition-[backdrop-filter,_background-color,_visibility] duration-250 ease-[cubic-bezier(0.5,_0,_0.25,_1)] delay-0',
        ])>
