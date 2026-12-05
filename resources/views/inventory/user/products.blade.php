@@ -51,7 +51,7 @@
                 </ul>
             </li>
             <li>
-                <a href="{{ route('user.product.add') }}"
+                <a href="{{ route('user.product.verify') }}"
                    @class([
                        'focus:outline-sky-500',
                        'hover:bg-sky-400 dark:hover:bg-sky-600',
