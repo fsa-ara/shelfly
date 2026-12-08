@@ -13,21 +13,33 @@ return [
 
     'title' => [
         'products' => 'Products',
+        'verify_product' => 'Verify the available product',
     ],
     'heading' => [
         'products' => 'Products',
+        'verify_product' => 'Verify the available product',
     ],
     'description' => [
         'subheading' => [
             'products' => 'Manage your products inventory.',
+            'verify_product' => [
+                'mobile' => 'Use the barcode scanner or enter the barcode manually.',
+                'default' => 'Scan the QR code to access the barcode scanner, or enter the barcode manually.',
+            ],
         ],
         'empty_products' => 'No products yet. Start by adding one.',
+    ],
+    'input' => [
+        'label' => [
+            'barcode' => 'Barcode',
+        ],
     ],
     'button' => [
         'submit' => [
             'products' => [
                 'delete' => 'Delete',
             ],
+            'verify' => 'Verify',
         ],
     ],
     'searchbar' => [

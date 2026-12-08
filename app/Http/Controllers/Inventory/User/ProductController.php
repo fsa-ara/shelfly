@@ -43,6 +43,11 @@ class ProductController extends Controller
         ]);
     }
 
+    public function verify(): View
+    {
+        return view('inventory.user.product-verify');
+    }
+
     public function allDelete(): RedirectResponse
     {
         Inventory::query()

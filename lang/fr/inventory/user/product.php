@@ -13,21 +13,33 @@ return [
 
     'title' => [
         'products' => 'Produits',
+        'verify_product' => 'Vérifier la disponibilité du produit',
     ],
     'heading' => [
         'products' => 'Produits',
+        'verify_product' => 'Vérifier la disponibilité du produit',
     ],
     'description' => [
         'subheading' => [
             'products' => 'Gérez les produits de votre inventaire.',
+            'verify_product' => [
+                'mobile' => 'Utilisez le lecteur de codes-barres ou saisissez le code-barres manuellement.',
+                'default' => 'Scannez le QR code pour accéder au lecteur de codes-barres, ou saisissez le code-barres manuellement.',
+            ],
         ],
         'empty_products' => "Aucun produit pour l'instant. Commencez par en ajouter un.",
+    ],
+    'input' => [
+        'label' => [
+            'barcode' => 'Code-barres',
+        ],
     ],
     'button' => [
         'submit' => [
             'products' => [
                 'delete' => 'Supprimer',
             ],
+            'verify' => 'Vérifier',
         ],
     ],
     'searchbar' => [
