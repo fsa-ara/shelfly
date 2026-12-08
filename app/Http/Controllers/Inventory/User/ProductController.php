@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Inventory\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Inventory\FilterRequest;
+use App\Http\Requests\Inventory\User\ProductVerifyRequest;
 use App\Models\Inventory\Category;
 use App\Models\Inventory\Inventory;
 use App\Models\Inventory\Product;
@@ -46,6 +47,15 @@ class ProductController extends Controller
     public function verify(): View
     {
         return view('inventory.user.product-verify');
+    }
+
+    public function verifyBarcode(ProductVerifyRequest $request): RedirectResponse
+    {
+        $credentials = $request->validated();
+
+        return redirect()->route('user.product.add')->withInput([
+            'barcode' => $credentials['barcode']
+        ]);
     }
 
     public function allDelete(): RedirectResponse

@@ -23,7 +23,7 @@
             <div @class(['sm:mx-auto sm:w-2/3'])>
                 <div @class(['mb-8'])>
                     <x-form id="product-verify-form"
-                            action="{{ route('user.product.add') }}"
+                            action="{{ route('user.product.verify.barcode') }}"
                             method="post">
                         <div @class(['flex gap-4 mb-4'])>
                             <div @class(['flex-1'])>
@@ -58,7 +58,7 @@
                             @endforeach
                         </div>
                     </x-form>
-                    <x-scanner :routeForm="route('user.product.add')" />
+                    <x-scanner :routeForm="route('user.product.verify.barcode')" />
                 </div>
             </div>
             <div @class(['sm:mx-auto sm:w-2/3'])>

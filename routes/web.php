@@ -10,7 +10,8 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\GlideController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Inventory\Admin\CategoryController;
-use App\Http\Controllers\Inventory\Admin\ProductController;
+use App\Http\Controllers\Inventory\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Inventory\User\ProductController as UserProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('localization')
@@ -77,7 +78,7 @@ Route::middleware('localization')
 
         Route::prefix('admin')
             ->group(function () {
-                Route::middleware(['auth', 'admin'])
+                Route::middleware(['auth', 'admin', 'verified'])
                     ->group(function () {
                         Route::get('/categories', [CategoryController::class, 'index'])
                             ->name('admin.categories');
@@ -94,20 +95,37 @@ Route::middleware('localization')
                         Route::post('/category/delete/{uuid}', [CategoryController::class, 'delete'])
                             ->name('admin.category.delete');
 
-                        Route::get('/products', [ProductController::class, 'index'])
+                        Route::get('/products', [AdminProductController::class, 'index'])
                             ->name('admin.products');
-                        Route::post('/products/delete', [ProductController::class, 'allDelete'])
+                        Route::post('/products/delete', [AdminProductController::class, 'allDelete'])
                             ->name('admin.products.delete');
-                        Route::get('/product/add', [ProductController::class, 'add'])
+                        Route::get('/product/add', [AdminProductController::class, 'add'])
                             ->name('admin.product.add');
-                        Route::post('/product/create', [ProductController::class, 'create'])
+                        Route::post('/product/create', [AdminProductController::class, 'create'])
                             ->name('admin.product.create');
-                        Route::get('/product/edit/{uuid}', [ProductController::class, 'edit'])
+                        Route::get('/product/edit/{uuid}', [AdminProductController::class, 'edit'])
                             ->name('admin.product.edit');
-                        Route::post('/product/edit/{uuid}', [ProductController::class, 'update'])
+                        Route::post('/product/edit/{uuid}', [AdminProductController::class, 'update'])
                             ->name('admin.product.update');
-                        Route::post('/product/delete/{uuid}', [ProductController::class, 'delete'])
+                        Route::post('/product/delete/{uuid}', [AdminProductController::class, 'delete'])
                             ->name('admin.product.delete');
+                    });
+            });
+
+        Route::prefix('inventory')
+            ->group(function () {
+                Route::middleware(['auth', 'verified'])
+                    ->group(function () {
+                        Route::get('/products', [UserProductController::class, 'index'])
+                            ->name('user.products');
+                        Route::post('/products/delete', [UserProductController::class, 'allDelete'])
+                            ->name('user.products.delete');
+                        Route::get('/product/verify', [UserProductController::class, 'verify'])
+                            ->name('user.product.verify');
+                        Route::post('/product/verify', [UserProductController::class, 'verifyBarcode'])
+                            ->name('user.product.verify.barcode');
+                        Route::get('/product/edit/{uuid}', [UserProductController::class, 'edit'])
+                            ->name('user.product.edit');
                     });
             });
     });
