@@ -1,8 +1,10 @@
 @switch($type)
+    @case('date')
     @case('email')
-    @case('number')
 
+    @case('number')
     @case('password')
+
     @case('text')
         <x-form.input.field :label="$label"
                             {{ $attributes }} />

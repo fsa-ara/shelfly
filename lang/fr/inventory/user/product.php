@@ -14,10 +14,12 @@ return [
     'title' => [
         'products' => 'Produits',
         'verify_product' => 'Vérifier la disponibilité du produit',
+        'add_product' => 'Ajouter un produit',
     ],
     'heading' => [
         'products' => 'Produits',
         'verify_product' => 'Vérifier la disponibilité du produit',
+        'add_product' => 'Ajouter un produit',
     ],
     'description' => [
         'subheading' => [
@@ -26,12 +28,19 @@ return [
                 'mobile' => 'Utilisez le lecteur de codes-barres ou saisissez le code-barres manuellement.',
                 'default' => 'Scannez le QR code pour accéder au lecteur de codes-barres, ou saisissez le code-barres manuellement.',
             ],
+            'add_product' => [
+                'main' => 'Ajoutez ce produit à votre inventaire.',
+                'warning' => "N'actualisez pas la page avant d'avoir validé les informations ci-dessous !",
+            ],
         ],
         'empty_products' => "Aucun produit pour l'instant. Commencez par en ajouter un.",
     ],
     'input' => [
         'label' => [
             'barcode' => 'Code-barres',
+            'quantity' => 'Quantité',
+            'expiration_date' => "Date d'expiration",
+            'storage_area' => 'Zone de stockage',
         ],
     ],
     'button' => [
@@ -40,6 +49,7 @@ return [
                 'delete' => 'Supprimer',
             ],
             'verify' => 'Vérifier',
+            'add_product' => "Ajouter à l'inventaire",
         ],
     ],
     'searchbar' => [
