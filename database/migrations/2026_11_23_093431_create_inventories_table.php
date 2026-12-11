@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('inventories', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_id')->constrained();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('storage_area_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->integer('quantity');
             $table->date('expiration_date')->nullable();
-            $table->string('storage_area', 128)->nullable();
             $table->timestamps();
         });
     }
