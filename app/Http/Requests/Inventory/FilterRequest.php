@@ -4,6 +4,9 @@ namespace App\Http\Requests\Inventory;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+use Override;
 
 class FilterRequest extends FormRequest
 {
@@ -32,21 +35,36 @@ class FilterRequest extends FormRequest
             'categories' => [
                 'array',
             ],
-            'categories.*' => [
-                'exists:categories,id',
+            'categories.*' => Rule::forEach(
+                fn($value) => $value === 'uncategorized'
+                    ? [Rule::in(['uncategorized'])]
+                    : [Rule::exists('categories', 'id')]
+            ),
+            'storage_areas' => [
+                'array',
             ],
+            'storage_areas.*' => Rule::forEach(
+                fn($value) => $value === 'unassigned'
+                    ? [Rule::in(['unassigned'])]
+                    : [
+                        Rule::exists('storage_areas', 'id')
+                            ->where('user_id', Auth::id())
+                    ]
+            ),
             'expiration_date' => [
                 'array',
             ],
             'expiration_date.*' => [
-                'in:today,soon,expired',
-            ],
-            'storage_area' => [
-                'array',
-            ],
-            'storage_area.*' => [
-                'exists:inventories,storage_area',
+                'in:undated,today,soon,expired',
             ],
         ];
+    }
+
+    #[Override]
+    protected function getRedirectUrl(): string
+    {
+        return Auth::user()->role->admin
+            ? route('admin.products')
+            : route('user.products');
     }
 }
