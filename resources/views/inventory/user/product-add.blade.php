@@ -29,25 +29,23 @@
                 <div @class(['flex flex-wrap justify-center gap-4 mt-8'])>
                     <span @class([
                         'bg-white dark:bg-black',
-                        'flex flex-1 gap-4 items-center max-w-fit pl-4 pr-6 py-2 rounded-full',
-                        'hidden' => !$product->unit_count,
+                        'flex gap-4 items-center pl-4 pr-6 py-2 rounded-full',
                     ])>
                         <div @class(['aspect-square h-8 p-1'])>
                             <x-icon viewBox="0 0 24 24"
                                     component="icon.package" />
                         </div>
-                        {{ $product->unit_count }}
+                        {{ $product->unit_count ? $product->unit_count : '-' }}
                     </span>
                     <span @class([
                         'bg-white dark:bg-black',
-                        'flex flex-1 gap-4 items-center max-w-fit pl-4 pr-6 py-2 rounded-full',
-                        'hidden' => !$product->weight,
+                        'flex gap-4 items-center pl-4 pr-6 py-2 rounded-full',
                     ])>
                         <div @class(['aspect-square h-8 p-1'])>
                             <x-icon viewBox="0 0 24 24"
                                     component="icon.balance" />
                         </div>
-                        {{ $product->weight }}
+                        {{ $product->weight ? $product->weight : '-' }}
                     </span>
                 </div>
             </div>
@@ -79,9 +77,9 @@
                         </div>
                         <div>
                             <x-form.select id="product-storage-area-select"
-                                           name="storage_area"
+                                           name="storage_area_id"
                                            :label="__('inventory/user/product.input.label.storage_area')"
-                                           :isInvalid="$errors->has('storage_area')">
+                                           :isInvalid="$errors->has('storage_area_id')">
                                 <option value="">-</option>
                                 @foreach ($storageAreas as $id => $name)
                                     <option value="{{ $id }}">{{ $name }}</option>

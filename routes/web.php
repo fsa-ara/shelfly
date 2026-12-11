@@ -124,6 +124,10 @@ Route::middleware('localization')
                             ->name('user.product.verify');
                         Route::post('/product/verify', [UserProductController::class, 'verifyBarcode'])
                             ->name('user.product.verify.barcode');
+                        Route::get('/product/add', [UserProductController::class, 'add'])
+                            ->name('user.product.add');
+                        Route::post('/product/create/{uuid}', [UserProductController::class, 'create'])
+                            ->name('user.product.create');
                         Route::get('/product/edit/{uuid}', [UserProductController::class, 'edit'])
                             ->name('user.product.edit');
                     });
