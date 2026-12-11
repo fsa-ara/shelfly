@@ -111,15 +111,24 @@
                                                     viewBox="0 0 24 24" />
                                         </div>
                                     @else
-                                        <img src="{{ glideImage($inventory->product->image, 64) }}"
+                                        <img src="{{ glideImage($inventory->product->image, 128) }}"
                                              alt=""
                                              @class(['object-contain p-2 size-full'])>
                                     @endif
                                 </div>
-                                <div @class(['flex flex-col gap-4'])>
-                                    <div @class(['max-h-24'])>
-                                        <p @class(['font-bold'])>{{ $inventory->product->brand }}</p>
-                                        <p @class(['line-clamp-2'])>{{ $inventory->product->name }}</p>
+                                <div @class(['flex flex-col gap-4 w-full'])>
+                                    <div @class(['flex flex-col justify-between h-24'])>
+                                        <div>
+                                            <span @class(['font-bold'])>{{ $inventory->product->brand }}</span>
+                                            <span @class(['line-clamp-1'])>{{ $inventory->product->name }}</span>
+                                        </div>
+                                        <div @class(['flex gap-2 items-center'])>
+                                            <div @class(['aspect-square h-4'])>
+                                                <x-icon viewBox="0 0 24 24"
+                                                        component="icon.shelves" />
+                                            </div>
+                                            <span @class(['line-clamp-1 text-xs'])>{{ $inventory->storageArea?->name ? $inventory->storageArea?->name : '-' }}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -137,20 +146,18 @@
                                         <x-icon viewBox="0 0 24 24"
                                                 component="icon.inventory" />
                                     </div>
-                                    <p @class(['text-xs'])>{{ $inventory->quantity }}</p>
+                                    <span @class(['text-xs'])>{{ $inventory->quantity }}</span>
                                 </div>
-                                @if ($inventory->expiration_date)
-                                    <div @class([
-                                        'text-amber-500' => $inventory->is_expiring_soon,
-                                        'text-red-500' => $inventory->is_expired,
-                                        'flex gap-2 items-center pl-2',
-                                    ])>
-                                        <div @class(['aspect-square h-full'])>
-                                            <x-icon component="icon.calendar-clock" />
-                                        </div>
-                                        <p @class(['text-xs'])>{{ $inventory->expiration_date_format }}</p>
+                                <div @class([
+                                    'text-amber-500' => $inventory->is_expiring_soon,
+                                    'text-red-500' => $inventory->is_expired,
+                                    'flex gap-2 items-center pl-2',
+                                ])>
+                                    <div @class(['aspect-square h-full'])>
+                                        <x-icon component="icon.calendar-clock" />
                                     </div>
-                                @endif
+                                    <span @class(['text-xs'])>{{ $inventory->expiration_date_format ? $inventory->expiration_date_format : '-' }}</span>
+                                </div>
                             </div>
                         </a>
                     </x-card.product>
@@ -199,35 +206,33 @@
     </x-layout.product.list>
     {{ $inventories->links('components.nav.pagination') }}
     <x-filter>
-        <x-form id="filter-form"
-                action="{{ route('user.products') }}"
-                method="get">
+        <form id="filter-form"
+              action="{{ route('user.products') }}"
+              method="get">
             <div @class(['flex flex-col'])>
-                @if ($inventories->isNotEmpty())
-                    @foreach (trans('inventory/user/product.filters.names') as $filter => $name)
-                        <fieldset>
-                            <legend @class([
-                                'bg-white dark:bg-black',
-                                'flex font-semibold h-12 items-center sticky top-0 w-full z-10',
-                            ])>{{ $name }}</legend>
-                            <div @class(['flex flex-col gap-4 p-4'])>
-                                @foreach ($inventoriesFilter as $key => $value)
-                                    @if ($key === $filter)
-                                        @foreach ($value as $id => $name)
-                                            <x-form.input id="{{ $filter . '-' . $id }}-checkbox"
-                                                          name="{{ $filter }}[]"
-                                                          type="checkbox"
-                                                          value="{{ $id }}"
-                                                          :label="$name"
-                                                          :checked="in_array($id, request($key, []))" />
-                                        @endforeach
-                                    @endif
-                                @endforeach
-                            </div>
-                        </fieldset>
-                    @endforeach
-                @endif
+                @foreach (trans('inventory/user/product.filters.names') as $filter => $name)
+                    <fieldset>
+                        <legend @class([
+                            'bg-white dark:bg-black',
+                            'flex font-semibold h-12 items-center sticky top-0 w-full z-10',
+                        ])>{{ $name }}</legend>
+                        <div @class(['flex flex-col gap-4 p-4'])>
+                            @foreach ($inventoriesFilter as $key => $value)
+                                @if ($key === $filter)
+                                    @foreach ($value as $id => $name)
+                                        <x-form.input id="{{ $filter . '-' . $id }}-checkbox"
+                                                      name="{{ $filter }}[]"
+                                                      type="checkbox"
+                                                      value="{{ $id }}"
+                                                      :label="$name"
+                                                      :checked="in_array($id, request($key, []))" />
+                                    @endforeach
+                                @endif
+                            @endforeach
+                        </div>
+                    </fieldset>
+                @endforeach
             </div>
-        </x-form>
+        </form>
     </x-filter>
 </x-app>
