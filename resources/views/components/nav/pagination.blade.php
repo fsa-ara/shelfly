@@ -2,7 +2,8 @@
     <nav role="navigation"
          @class([
              'bg-slate-100/25 dark:bg-slate-900/25',
-             'backdrop-blur-lg bottom-0 flex min-h-12 -mx-4 px-8 pt-4 pb-8 sticky',
+             'backdrop-blur-lg bottom-0 flex justify-between min-h-12 -mx-4 px-8 pt-4 pb-8 sticky',
+             'sm:gap-32 sm:justify-center',
          ])>
         <a href="{{ $paginator->previousPageUrl() }}"
            @class([
@@ -21,7 +22,7 @@
                         viewBox="0 0 24 24" />
             </div>
         </a>
-        <div @class(['flex items-center justify-center w-full'])>
+        <div @class(['flex items-center justify-center'])>
             <span>{{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</span>
         </div>
         <a href="{{ $paginator->nextPageUrl() }}"
