@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Database\Seeders\Inventory\CategorySeeder;
 use Database\Seeders\Inventory\InventorySeeder;
 use Database\Seeders\Inventory\ProductSeeder;
+use Database\Seeders\Inventory\StorageAreaSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -21,6 +22,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             CategorySeeder::class,
             ProductSeeder::class,
+            StorageAreaSeeder::class,
             InventorySeeder::class,
         ]);
     }
