@@ -59,11 +59,18 @@ return [
         'names' => [
             'brands' => 'Marques',
             'categories' => 'Catégories',
-            'storage_area' => 'Espace de stockage',
+            'storage_areas' => 'Espace de stockage',
             'expiration_date' => "Date d'expiration",
         ],
         'options' => [
+            'categories' => [
+                'uncategorized' => 'Sans catégorie',
+            ],
+            'storage_areas' => [
+                'unassigned' => 'Non attribué',
+            ],
             'expiration_date' => [
+                'undated' => 'Sans date',
                 'today' => "Aujourd'hui",
                 'soon' => '{1} Dans :time jour|[2,*] Dans :time jours',
                 'expired' => 'Dépassé(s)',
@@ -86,6 +93,7 @@ return [
     'status' => [
         'success' => [
             'products_deleted' => 'Les produits ont été supprimés !',
+            'product_added' => 'Le produit :name a bien été ajouté !',
         ],
     ],
 

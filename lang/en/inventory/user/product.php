@@ -59,11 +59,18 @@ return [
         'names' => [
             'brands' => 'Brands',
             'categories' => 'Categories',
-            'storage_area' => 'Storage area',
+            'storage_areas' => 'Storage areas',
             'expiration_date' => 'Expiration date',
         ],
         'options' => [
+            'categories' => [
+                'uncategorized' => 'Uncategorized',
+            ],
+            'storage_areas' => [
+                'unassigned' => 'Unassigned',
+            ],
             'expiration_date' => [
+                'undated' => 'Undated',
                 'today' => 'Today',
                 'soon' => '{1} In :time day|[2,*] In :time days',
                 'expired' => 'Expired',
@@ -86,6 +93,7 @@ return [
     'status' => [
         'success' => [
             'products_deleted' => 'The products have been deleted!',
+            'product_added' => 'The product :name have been added!',
         ],
     ],
 
