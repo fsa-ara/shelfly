@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Account\Profile;
 use App\Models\Inventory\Inventory;
+use App\Models\Inventory\StorageArea;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -43,6 +44,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function profile(): HasOne
     {
         return $this->hasOne(Profile::class);
+    }
+
+    public function storageAreas(): HasMany
+    {
+        return $this->hasMany(StorageArea::class);
     }
 
     public function inventories(): HasMany
