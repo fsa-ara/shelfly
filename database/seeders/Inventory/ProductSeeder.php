@@ -16,11 +16,7 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         Product::factory()
-            ->for(Category::factory())
-            ->count(50)
-            ->create([
-                'category_id' => 1,
-                'brand' => 'NESCAFÉ',
-            ]);
+            ->count(100)
+            ->create();
     }
 }

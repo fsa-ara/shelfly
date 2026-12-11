@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Inventory;
 
+use App\Models\Inventory\Category;
 use App\Models\Inventory\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,14 +19,15 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
+            'category_id' => fake()->boolean(50) ? fake()->randomElement(Category::pluck('id')->toArray()) : null,
             'uuid' => fake()->unique()->uuid(),
             'barcode' => fake()->unique()->numerify('#############'),
             'brand' => fake()->company(),
-            'name' => fake()->words(10, true),
+            'name' => fake()->words(3, true),
             'unit_count' => fake()->numberBetween(1, 50),
             'measure_value' => fake()->numberBetween(50, 1000),
             'measure_unit' => fake()->randomElement(['g', 'mL']),
-            'image' => fake()->randomElement(['products/default.png', null]),
+            'image' => fake()->randomElement(['default.png', null]),
         ];
     }
 }
