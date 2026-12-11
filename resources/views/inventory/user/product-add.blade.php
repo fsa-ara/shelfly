@@ -6,8 +6,7 @@
                                       :content="__('inventory/user/product.title.add_product')" />
             </div>
             <div @class(['flex flex-col gap-2 mb-16 text-center'])>
-                <p>{{ __('inventory/user/product.description.subheading.add_product.main') }}</p>
-                <p @class(['text-amber-600 dark:text-amber-400', 'text-xs'])>{{ __('inventory/user/product.description.subheading.add_product.warning') }}</p>
+                <p>{{ __('inventory/user/product.description.subheading.add_product') }}</p>
             </div>
             <div @class([
                 'bg-slate-200 dark:bg-slate-800',

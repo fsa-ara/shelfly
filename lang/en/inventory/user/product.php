@@ -28,10 +28,7 @@ return [
                 'mobile' => 'Use the barcode scanner or enter the barcode manually.',
                 'default' => 'Scan the QR code to access the barcode scanner, or enter the barcode manually.',
             ],
-            'add_product' => [
-                'main' => 'Add this product to your inventory.',
-                'warning' => 'Do not refresh the page until you have confirmed the information below!',
-            ],
+            'add_product' => 'Add this product to your inventory.',
         ],
         'empty_products' => 'No products yet. Start by adding one.',
     ],

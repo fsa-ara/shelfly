@@ -28,10 +28,7 @@ return [
                 'mobile' => 'Utilisez le lecteur de codes-barres ou saisissez le code-barres manuellement.',
                 'default' => 'Scannez le QR code pour accéder au lecteur de codes-barres, ou saisissez le code-barres manuellement.',
             ],
-            'add_product' => [
-                'main' => 'Ajoutez ce produit à votre inventaire.',
-                'warning' => "N'actualisez pas la page avant d'avoir validé les informations ci-dessous !",
-            ],
+            'add_product' => 'Ajoutez ce produit à votre inventaire.',
         ],
         'empty_products' => "Aucun produit pour l'instant. Commencez par en ajouter un.",
     ],
