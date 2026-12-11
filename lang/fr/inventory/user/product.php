@@ -95,6 +95,9 @@ return [
             'products_deleted' => 'Les produits ont été supprimés !',
             'product_added' => 'Le produit :name a bien été ajouté !',
         ],
+        'error' => [
+            'unlisted' => 'Aucun produit répertorié !',
+        ],
     ],
 
 ];

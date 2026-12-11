@@ -56,18 +56,24 @@ class ProductController extends Controller
     {
         $credentials = $request->validated();
 
-        return redirect()->route('user.product.add')->withInput([
-            'barcode' => $credentials['barcode'],
-        ]);
+        session()->put('barcode', $credentials['barcode']);
+
+        return redirect()->route('user.product.add');
     }
 
     public function add(): View|RedirectResponse
     {
-        if (!old('barcode')) {
-            return redirect()->route('user.product.verify');
-        }
+        $barcode = session()->get('barcode');
 
-        $product = Product::query()->where('barcode', old('barcode'))->firstOrFail();
+        $product = Product::query()->where('barcode', $barcode)->first();
+
+        if (!$barcode || !$product) {
+            return redirect()->route('user.product.verify')->with([
+                'status' => [
+                    'error' => 'inventory/user/product.status.error.unlisted',
+                ],
+            ]);
+        }
 
         $storageAreas = StorageArea::query()->where('user_id', Auth::id())
             ->orderBy('name')
@@ -121,6 +127,8 @@ class ProductController extends Controller
                     ],
                 );
         });
+
+        session()->forget('barcode');
 
         return redirect()->route('user.products')->with([
             'status' => [

@@ -95,6 +95,9 @@ return [
             'products_deleted' => 'The products have been deleted!',
             'product_added' => 'The product :name have been added!',
         ],
+        'error' => [
+            'unlisted' => 'No products listed!',
+        ],
     ],
 
 ];
