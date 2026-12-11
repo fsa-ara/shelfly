@@ -184,9 +184,9 @@
     </x-layout.product.list>
     {{ $products->links('components.nav.pagination') }}
     <x-filter>
-        <x-form id="filter-form"
-                action="{{ route('admin.products') }}"
-                method="get">
+        <form id="filter-form"
+              action="{{ route('admin.products') }}"
+              method="get">
             <div @class(['flex flex-col'])>
                 @foreach (trans('inventory/admin/product.filters') as $filter => $name)
                     <fieldset>
@@ -211,6 +211,6 @@
                     </fieldset>
                 @endforeach
             </div>
-        </x-form>
+        </form>
     </x-filter>
 </x-app>
