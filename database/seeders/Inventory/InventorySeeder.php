@@ -4,6 +4,7 @@ namespace Database\Seeders\Inventory;
 
 use App\Models\Inventory\Inventory;
 use App\Models\Inventory\Product;
+use App\Models\Inventory\StorageArea;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,10 +16,14 @@ class InventorySeeder extends Seeder
      */
     public function run(): void
     {
-        Inventory::factory()
-            ->recycle(Product::all())
-            ->recycle(User::all())
-            ->count(50)
-            ->create();
+        $users = User::with('storageAreas')->get();
+
+        foreach ($users as $user) {
+            Inventory::factory()
+                ->for($user)
+                ->recycle(Product::all())
+                ->count(10)
+                ->create();
+        }
     }
 }
