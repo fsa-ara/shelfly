@@ -4,16 +4,19 @@ namespace App\Http\Controllers\Inventory\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Inventory\FilterRequest;
+use App\Http\Requests\Inventory\User\ProductRequest;
 use App\Http\Requests\Inventory\User\ProductVerifyRequest;
 use App\Models\Inventory\Category;
 use App\Models\Inventory\Inventory;
 use App\Models\Inventory\Product;
+use App\Models\Inventory\StorageArea;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -54,7 +57,78 @@ class ProductController extends Controller
         $credentials = $request->validated();
 
         return redirect()->route('user.product.add')->withInput([
-            'barcode' => $credentials['barcode']
+            'barcode' => $credentials['barcode'],
+        ]);
+    }
+
+    public function add(): View|RedirectResponse
+    {
+        if (!old('barcode')) {
+            return redirect()->route('user.product.verify');
+        }
+
+        $product = Product::query()->where('barcode', old('barcode'))->firstOrFail();
+
+        $storageAreas = StorageArea::query()->where('user_id', Auth::id())
+            ->orderBy('name')
+            ->pluck('name', 'id');
+
+        $product->setAttribute(
+            'weight',
+            $product->measure_value !== null && $product->measure_unit !== null
+                ? $product->measure_value . ' ' . $product->measure_unit
+                : null
+        );
+
+        return view('inventory.user.product-add', [
+            'product' => $product,
+            'storageAreas' => $storageAreas,
+        ]);
+    }
+
+    public function create(ProductRequest $request): RedirectResponse
+    {
+        $credentials = $request->validated();
+
+        $product = Product::query()->where('uuid', request('uuid'))->firstOrFail();
+
+        $inventory = Inventory::query()
+            ->where('user_id', Auth::id())
+            ->where('product_id', $product->id)
+            ->where('storage_area_id', $credentials['storage_area_id'])
+            ->where('expiration_date', $credentials['expiration_date'])
+            ->first();
+
+        $quantity = $credentials['quantity'] * $product->unit_count;
+
+        if ($inventory === null) {
+            $quantity = $quantity;
+        } else {
+            $quantity = $quantity + $inventory->quantity;
+        }
+
+        DB::transaction(function () use ($credentials, $product, $quantity) {
+            Inventory::query()
+                ->updateOrCreate(
+                    [
+                        'product_id' => $product->id,
+                        'storage_area_id' => $credentials['storage_area_id'],
+                        'user_id' => Auth::id(),
+                        'expiration_date' => $credentials['expiration_date'],
+                    ],
+                    [
+                        'quantity' => $quantity,
+                    ],
+                );
+        });
+
+        return redirect()->route('user.products')->with([
+            'status' => [
+                'success' => __(
+                    'inventory/user/product.status.success.product_added',
+                    ['name' => $product->name],
+                ),
+            ],
         ]);
     }
 
@@ -94,7 +168,8 @@ class ProductController extends Controller
 
     private function getFilters(): array
     {
-        $brands = Product::query()->whereHas('inventories', fn($query) => $query->where('user_id', Auth::id()))
+        $brands = Product::query()
+            ->whereHas('inventories', fn($query) => $query->where('user_id', Auth::id()))
             ->whereNotNull('brand')
             ->distinct()
             ->orderBy('brand')
@@ -107,32 +182,40 @@ class ProductController extends Controller
             ->with('translations')
             ->get();
 
+        $categories = [
+            'uncategorized' => __('inventory/user/product.filters.options.categories.uncategorized')
+        ] + $this->getCategoryTranslation($categories);
+
+        $storageAreas = StorageArea::query()
+            ->whereHas('inventories', fn($query) => $query->where('user_id', Auth::id()))
+            ->orderBy('name')
+            ->pluck('name', 'id');
+
+        $storageAreas = [
+            'unassigned' => __('inventory/user/product.filters.options.storage_areas.unassigned')
+        ] + $storageAreas->all();
+
         $timeThreshold = 5;
 
         $expirationDate = [
+            'undated' => __('inventory/user/product.filters.options.expiration_date.undated'),
             'today' => __('inventory/user/product.filters.options.expiration_date.today'),
             'soon' => trans_choice('inventory/user/product.filters.options.expiration_date.soon', $timeThreshold, ['time' => $timeThreshold]),
             'expired' => __('inventory/user/product.filters.options.expiration_date.expired'),
         ];
 
-        $storageArea = Inventory::query()->where('user_id', Auth::id())
-            ->whereNotNull('storage_area')
-            ->distinct()
-            ->orderBy('storage_area')
-            ->pluck('storage_area', 'storage_area');
-
         return [
             'brands' => $brands->all(),
-            'categories' => $this->getCategoryTranslation($categories),
+            'categories' => $categories,
+            'storage_areas' => $storageAreas,
             'expiration_date' => $expirationDate,
-            'storage_area' => $storageArea->all(),
         ];
     }
 
     private function getPagination(array $filters, int $count): LengthAwarePaginator
     {
         $inventories = Inventory::query()
-            ->with('product.category')
+            ->with('product.category', 'storageArea')
             ->where('user_id', Auth::id());
 
         $inventories->whereHas('product', function ($query) use ($filters) {
@@ -143,33 +226,69 @@ class ProductController extends Controller
 
             $query->when(
                 $filters['categories'] ?? [],
-                fn($query, $categories) => $query->whereIn('category_id', $categories)
+                fn($query, $categories) => $query->where(function ($query) use ($categories) {
+                    $categorized = array_filter(
+                        $categories,
+                        fn($value) => $value !== 'uncategorized'
+                    );
+
+                    if ($categorized) {
+                        $query->whereIn('category_id', $categorized);
+                    }
+
+                    if (in_array('uncategorized', $categories)) {
+                        $query->orWhereNull('category_id');
+                    }
+                })
             );
         });
 
         $inventories->when(
-            $filters['storage_area'] ?? [],
-            fn($query, $storageAreas) => $query->whereIn('storage_area', $storageAreas)
-        )->when(
+            $filters['storage_areas'] ?? [],
+            fn($query, $storageAreas) => $query->where(function ($query) use ($storageAreas) {
+                $assignedStorageAreas = array_filter(
+                    $storageAreas,
+                    fn($value) => $value !== 'unassigned'
+                );
+
+                if ($assignedStorageAreas) {
+                    $query->whereIn('storage_area_id', $assignedStorageAreas);
+                }
+
+                if (in_array('unassigned', $storageAreas)) {
+                    $query->orWhereNull('storage_area_id');
+                }
+            })
+        );
+
+        $inventories->when(
             $filters['expiration_date'] ?? [],
             function ($query, $expirationDate) {
                 $timeThreshold = 5;
 
-                foreach ($expirationDate as $filter) {
-                    switch ($filter) {
-                        case 'today':
-                            $query->whereToday('expiration_date');
-                            break;
+                $query->where(
+                    function ($query) use ($expirationDate, $timeThreshold) {
+                        foreach ($expirationDate as $filter) {
+                            switch ($filter) {
+                                case 'undated':
+                                    $query->orWhereNull('expiration_date');
+                                    break;
 
-                        case 'soon':
-                            $query->whereBetween('expiration_date', [today(), today()->addDays($timeThreshold)]);
-                            break;
+                                case 'today':
+                                    $query->orWhereToday('expiration_date');
+                                    break;
 
-                        case 'expired':
-                            $query->whereBeforeToday('expiration_date');
-                            break;
+                                case 'soon':
+                                    $query->orWhereBetween('expiration_date', [today(), today()->addDays($timeThreshold)]);
+                                    break;
+
+                                case 'expired':
+                                    $query->orWhereBeforeToday('expiration_date');
+                                    break;
+                            }
+                        }
                     }
-                }
+                );
             }
         );
 
@@ -198,13 +317,17 @@ class ProductController extends Controller
         return $inventory->quantity > 0 && $inventory->quantity <= $stockRunningLowThreshold;
     }
 
-    public function getExpirationDateFormat(Inventory $inventory): string
+    public function getExpirationDateFormat(Inventory $inventory): string|null
     {
         $userLocale = Auth::user()->profile->locale;
 
+        if (!$inventory?->expiration_date) {
+            return null;
+        }
+
         return $userLocale !== 'en_US'
-            ? $inventory->expiration_date->format('d / m / Y')
-            : $inventory->expiration_date->format('Y / m / d');
+            ? $inventory?->expiration_date->format('d / m / Y')
+            : $inventory?->expiration_date->format('Y / m / d');
     }
 
     public function isExpirationDateExpired(Inventory $inventory): bool
