@@ -140,6 +140,18 @@ class ProductController extends Controller
         ]);
     }
 
+    public function edit(string $uuid): View
+    {
+        return view('inventory.user.product-edit', [
+            'uuid' => $uuid,
+        ]);
+    }
+
+    public function update() //: View|RedirectResponse
+    {
+        // update le produit ou fusionne (quantity) avec le même produit qui à le même storage ET la même date d'expiration
+    }
+
     public function allDelete(): RedirectResponse
     {
         Inventory::query()

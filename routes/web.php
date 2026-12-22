@@ -130,6 +130,10 @@ Route::middleware('localization')
                             ->name('user.product.create');
                         Route::get('/product/edit/{uuid}', [UserProductController::class, 'edit'])
                             ->name('user.product.edit');
+                        Route::post('/product/edit/{uuid}', [UserProductController::class, 'update'])
+                            ->name('user.product.update');
+                        Route::post('/product/delete/{uuid}', [UserProductController::class, 'delete'])
+                            ->name('user.product.delete');
                     });
             });
     });
